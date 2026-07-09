@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reclaiming the Teen Market — Entry Event</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --navy-0:#08152A;
+    --navy-1:#0D1E38;
+    --navy-2:#132B4C;
+    --navy-3:#1B3660;
+    --gold:#C9A227;
+    --gold-light:#E7CB6C;
+    --gold-dim:rgba(201,162,39,0.35);
+    --paper:#F6F1E2;
+    --paper-2:#EFE7D2;
+    --ink:#241F14;
+    --ink-soft:#5B5644;
+    --text-light:#EAE4D0;
+    --text-dim:#9CAAC2;
+    --red:#8B3A3A;
+    --green:#3E6B4F;
+    --blue-tag:#3B5E8B;
+    --radius:10px;
+    --shadow-deep: 0 18px 40px rgba(0,0,0,0.45);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(201,162,39,0.06), transparent 40%),
+      radial-gradient(circle at 85% 100%, rgba(27,54,96,0.5), transparent 45%),
+      var(--navy-0);
+    color:var(--text-light);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:1180px;margin:0 auto;padding:28px 22px 90px;}
+  h1,h2,h3{font-family:'Playfair Display',serif;margin:0;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);opacity:.85;margin-bottom:10px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 4px 22px;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--gold-dim);margin-bottom:26px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .seal{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;color:var(--gold-light);font-size:16px;}
+  .brand-text{line-height:1.15;}
+  .brand-text .k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:var(--text-dim);text-transform:uppercase;}
+  .brand-text .t{font-family:'Playfair Display',serif;font-size:16px;color:var(--text-light);}
+  .nav-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .navbtn{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.05em;background:transparent;border:1px solid var(--gold-dim);color:var(--text-dim);padding:7px 12px;border-radius:6px;cursor:pointer;transition:all .15s ease;}
+  .navbtn:hover{border-color:var(--gold);color:var(--gold-light);}
+  .navbtn.active{background:var(--gold);color:var(--navy-0);border-color:var(--gold);font-weight:600;}
+
+  /* ---------- Screens ---------- */
+  .screen{display:none;animation:fade .35s ease;}
+  .screen.visible{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  @media (prefers-reduced-motion:reduce){.screen{animation:none;}}
+
+  .body-text{font-size:15px;line-height:1.7;color:var(--text-light);opacity:.92;}
+  .body-text + .body-text{margin-top:12px;}
+  .driving-q{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:var(--gold-light);border-left:2px solid var(--gold);padding-left:16px;margin:18px 0 22px;line-height:1.55;}
+
+  .btn-primary{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;background:var(--gold);color:var(--navy-0);border:none;padding:13px 26px;border-radius:6px;cursor:pointer;font-weight:700;margin-top:26px;transition:transform .15s ease, box-shadow .15s ease;box-shadow:0 6px 18px rgba(201,162,39,0.25);}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(201,162,39,0.35);}
+  .btn-secondary{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.05em;background:transparent;color:var(--gold-light);border:1px solid var(--gold-dim);padding:11px 20px;border-radius:6px;cursor:pointer;margin-top:26px;margin-left:10px;}
+  .btn-secondary:hover{border-color:var(--gold);}
+  .save-img-btn{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12.5px;background:transparent;color:var(--gold-light);border:1px solid var(--gold-dim);padding:11px 18px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s ease;}
+  .save-img-btn:hover{border-color:var(--gold);}
+  .save-img-btn:disabled{opacity:.6;cursor:wait;}
+
+  /* ---------- Warm-up screen ---------- */
+  .split-visual{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius);overflow:hidden;border:1px solid var(--gold-dim);box-shadow:var(--shadow-deep);}
+  .split-pane{padding:34px 22px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;}
+  .split-pane.mall{background:linear-gradient(160deg,#2A3550,#0F1830);}
+  .split-pane.tiktok{background:linear-gradient(200deg,#3B1E36,#160B22);}
+  .split-pane .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);opacity:.8;margin-bottom:6px;}
+  .split-pane .lbl{font-family:'Playfair Display',serif;font-size:20px;color:var(--text-light);}
+  .split-caption{text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--gold-light);margin:18px 0 26px;}
+  .warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:760px){.warmup-grid{grid-template-columns:1fr;}}
+  .prompt-card{background:var(--navy-2);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:18px 20px;}
+  .prompt-card label{display:block;font-size:14px;color:var(--text-light);margin-bottom:8px;}
+  .prompt-card textarea{width:100%;min-height:70px;resize:vertical;background:var(--navy-1);border:1px solid var(--gold-dim);border-radius:6px;color:var(--text-light);font-family:'Inter',sans-serif;font-size:13.5px;padding:10px 12px;line-height:1.5;}
+  .prompt-card textarea:focus{outline:none;border-color:var(--gold);}
+
+  /* ---------- Briefing (memo) ---------- */
+  .intro-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:start;}
+  @media (max-width:880px){.intro-grid{grid-template-columns:1fr;}}
+  .intro-title{font-size:clamp(28px,4.2vw,44px);line-height:1.08;color:var(--text-light);margin-bottom:14px;}
+  .intro-title em{color:var(--gold-light);font-style:italic;}
+
+  .memo{background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:26px 26px 22px;box-shadow:var(--shadow-deep);position:relative;border:1px solid rgba(0,0,0,0.08);}
+  .memo::before{content:"CONFIDENTIAL";position:absolute;top:16px;right:-38px;transform:rotate(35deg);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--red);border:1px solid var(--red);padding:2px 40px;opacity:.55;}
+  .memo .memo-head{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:14px;}
+  .memo .memo-head strong{display:block;font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);text-transform:none;letter-spacing:0;margin-top:2px;}
+  .memo p{font-size:13.5px;line-height:1.65;color:var(--ink);margin:0 0 10px;}
+  .memo p:last-child{margin-bottom:0;}
+
+  .task-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;}
+  @media (max-width:760px){.task-cards{grid-template-columns:1fr;}}
+  .task-card{background:var(--navy-2);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:18px;}
+  .task-card .num{font-family:'Playfair Display',serif;font-weight:800;font-size:22px;color:var(--gold-dim);}
+  .task-card h4{font-family:'Playfair Display',serif;font-size:15.5px;color:var(--text-light);margin:6px 0 6px;}
+  .task-card p{font-size:12.5px;color:var(--text-dim);line-height:1.5;margin:0;}
+
+  /* ---------- Trend Research ---------- */
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;gap:14px;}
+  .section-head h2{font-size:24px;color:var(--text-light);}
+  .section-head .hint{font-size:13px;color:var(--text-dim);margin-top:6px;max-width:560px;line-height:1.5;}
+
+  .lane-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:22px;}
+  .lane-card{background:var(--navy-2);border:1px solid var(--gold-dim);border-radius:8px;padding:14px 16px;}
+  .lane-card .lname{font-family:'Playfair Display',serif;font-size:14.5px;color:var(--gold-light);margin-bottom:5px;}
+  .lane-card p{font-size:12px;color:var(--text-dim);line-height:1.5;margin:0;}
+
+  #capture-trend{background:var(--navy-1);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:22px;}
+  .member-row{border:1px solid var(--gold-dim);border-radius:8px;padding:16px 18px;margin-bottom:14px;background:var(--navy-2);}
+  .member-row-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .member-row-head input.name{background:var(--navy-1);border:1px solid var(--gold-dim);border-radius:6px;color:var(--text-light);padding:8px 10px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;width:160px;}
+  .member-row-head select{background:var(--navy-1);border:1px solid var(--gold-dim);border-radius:6px;color:var(--text-light);padding:8px 10px;font-family:'Inter',sans-serif;font-size:12.5px;}
+  .member-row-head .rm{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:14px;}
+  .member-row textarea{width:100%;min-height:56px;resize:vertical;background:var(--navy-1);border:1px solid var(--gold-dim);border-radius:6px;color:var(--text-light);font-family:'Inter',sans-serif;font-size:13px;padding:9px 11px;line-height:1.5;margin-top:4px;}
+  .member-row label{font-size:12.5px;color:var(--text-light);opacity:.9;display:block;margin-top:10px;margin-bottom:3px;}
+  .add-row-btn{background:transparent;border:1px dashed var(--gold-dim);color:var(--gold-light);padding:10px 16px;border-radius:6px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px;width:100%;}
+  .add-row-btn:hover{border-color:var(--gold);}
+
+  .action-row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;}
+
+  /* ---------- Campaign Builder ---------- */
+  #capture-campaign{background:var(--navy-1);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:24px;}
+  .builder-block{margin-bottom:26px;}
+  .builder-block:last-child{margin-bottom:0;}
+  .builder-block h3{font-size:17px;color:var(--gold-light);margin-bottom:4px;}
+  .builder-block .bsub{font-size:12.5px;color:var(--text-dim);margin-bottom:12px;}
+  .tag-choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+  .tag-choice{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:7px 13px;border-radius:999px;border:1px solid var(--gold-dim);color:var(--text-dim);cursor:pointer;transition:all .15s ease;background:var(--navy-2);}
+  .tag-choice:hover{border-color:var(--gold);}
+  .tag-choice.selected{background:var(--gold);color:var(--navy-0);border-color:var(--gold);font-weight:600;}
+  .builder-block textarea{width:100%;min-height:60px;resize:vertical;background:var(--navy-2);border:1px solid var(--gold-dim);border-radius:6px;color:var(--text-light);font-family:'Inter',sans-serif;font-size:13.5px;padding:11px 13px;line-height:1.55;}
+  .builder-block textarea:focus{outline:none;border-color:var(--gold);}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:700px){.field-grid{grid-template-columns:1fr;}}
+  .field-grid .fg-item label{display:block;font-size:12.5px;color:var(--text-light);opacity:.85;margin-bottom:5px;}
+  .field-grid .fg-item textarea{min-height:56px;}
+  .format-choices{display:flex;gap:10px;flex-wrap:wrap;}
+  .format-choice{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:9px 14px;border-radius:6px;border:1px solid var(--gold-dim);color:var(--text-dim);cursor:pointer;background:var(--navy-2);}
+  .format-choice.selected{background:var(--gold);color:var(--navy-0);border-color:var(--gold);font-weight:700;}
+
+  /* ---------- Wrap-up ---------- */
+  #capture-wrap{background:var(--navy-1);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:24px;}
+  .own-def-box{background:var(--navy-2);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:18px 20px;margin-bottom:22px;}
+  .own-def-box label{display:block;font-size:14px;color:var(--text-light);margin-bottom:8px;}
+  .own-def-box textarea{width:100%;min-height:56px;background:var(--navy-1);border:1px solid var(--gold-dim);border-radius:6px;color:var(--text-light);font-family:'Inter',sans-serif;font-size:13.5px;padding:10px 12px;}
+
+  .flip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px;}
+  @media (max-width:820px){.flip-grid{grid-template-columns:1fr;}}
+  .flipcard{background:var(--navy-2);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:18px;cursor:pointer;min-height:120px;position:relative;transition:border-color .15s ease;}
+  .flipcard:hover{border-color:var(--gold);}
+  .flipcard .term{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold-light);margin-bottom:6px;}
+  .flipcard .cue{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--text-dim);letter-spacing:.05em;text-transform:uppercase;}
+  .flipcard .def{font-size:12.5px;line-height:1.55;color:var(--text-light);display:none;margin-top:8px;}
+  .flipcard.revealed .def{display:block;}
+  .flipcard.revealed .cue{display:none;}
+
+  .quad-wrap{display:flex;justify-content:center;margin:10px 0 28px;}
+  .quad{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:100%;max-width:460px;aspect-ratio:1.5/1;border-radius:var(--radius);overflow:hidden;border:1px solid var(--gold-dim);box-shadow:var(--shadow-deep);}
+  .quad-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;border:.5px solid rgba(201,162,39,0.25);}
+  .quad-cell:nth-child(1){background:#132B4C;}
+  .quad-cell:nth-child(2){background:#16305A;}
+  .quad-cell:nth-child(3){background:#0F2340;}
+  .quad-cell:nth-child(4){background:#132B4C;}
+  .quad-cell .qlabel{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold-light);}
+  .quad-cell .qhint{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--text-dim);margin-top:4px;letter-spacing:.04em;}
+
+  .exit-ticket{background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:22px;margin-top:6px;}
+  .exit-ticket .lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+  .exit-ticket textarea{width:100%;min-height:56px;background:var(--paper-2);border:1px solid var(--ink-soft);border-radius:6px;padding:10px;font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink);margin-top:6px;}
+
+  .footer-actions{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap;}
+
+  /* ---------- Parking Lot drawer ---------- */
+  .wall-btn{position:fixed;right:22px;bottom:22px;z-index:30;background:var(--gold);color:var(--navy-0);border:none;border-radius:999px;padding:13px 20px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-deep);display:flex;align-items:center;gap:8px;}
+  .wall-btn .count{background:var(--navy-0);color:var(--gold-light);border-radius:999px;padding:2px 8px;font-size:11px;}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(4,10,20,0.6);z-index:40;display:none;}
+  .drawer-backdrop.visible{display:block;}
+  .drawer{position:fixed;right:0;top:0;bottom:0;width:340px;max-width:90vw;z-index:41;background:var(--navy-1);border-left:1px solid var(--gold-dim);padding:24px 22px;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;}
+  .drawer.visible{transform:translateX(0);}
+  .drawer h3{color:var(--gold-light);font-size:18px;margin-bottom:4px;}
+  .drawer .drawer-sub{font-size:12.5px;color:var(--text-dim);line-height:1.5;margin-bottom:18px;}
+  .drawer-close{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--text-dim);font-size:18px;cursor:pointer;}
+  .term-add{display:flex;gap:8px;margin-top:4px;}
+  .term-add input{flex:1;background:var(--navy-1);border:1px solid var(--gold-dim);border-radius:6px;color:var(--text-light);padding:9px 10px;font-size:12.5px;font-family:'Inter',sans-serif;}
+  .term-add button{background:transparent;border:1px solid var(--gold);color:var(--gold-light);padding:0 14px;border-radius:6px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+  .term-list{list-style:none;padding:0;margin:0;}
+  .term-list li{background:var(--navy-2);border:1px solid var(--gold-dim);border-radius:6px;padding:9px 11px;margin-bottom:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .term-list li button{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:14px;}
+  .term-empty{font-size:12.5px;color:var(--text-dim);font-style:italic;margin-top:10px;}
+
+  .save-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:var(--navy-0);font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;padding:11px 20px;border-radius:999px;box-shadow:var(--shadow-deep);opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;z-index:60;}
+  .save-toast.visible{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="seal">M</div>
+      <div class="brand-text">
+        <div class="k">AP Business with Personal Finance · Project 2</div>
+        <div class="t">Reclaiming the Teen Market — Entry Event</div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="navbtn" data-goto="warmup">Warm-Up</button>
+      <button class="navbtn" data-goto="briefing">Briefing</button>
+      <button class="navbtn" data-goto="trend">Trend Research</button>
+      <button class="navbtn" data-goto="campaign">Campaign Builder</button>
+      <button class="navbtn" data-goto="wrap">Wrap-Up</button>
+    </div>
+  </div>
+
+  <!-- ===================== WARM-UP ===================== -->
+  <section class="screen" id="screen-warmup">
+    <div class="eyebrow">As You Walk In</div>
+    <h2 style="font-size:24px;color:var(--text-light);margin-bottom:16px;">Same Teenager. Same Money.</h2>
+    <div class="split-visual">
+      <div class="split-pane mall"><div class="tag">Scene One</div><div class="lbl">Crowded mall clothing store</div></div>
+      <div class="split-pane tiktok"><div class="tag">Scene Two</div><div class="lbl">A phone screen, TikTok Shop feed</div></div>
+    </div>
+    <div class="split-caption">"Same teenager. Same money. Where did it go?"</div>
+    <div class="warmup-grid">
+      <div class="prompt-card">
+        <label>Where do YOU actually buy clothes?</label>
+        <textarea id="wu1" placeholder="Type your answer..."></textarea>
+      </div>
+      <div class="prompt-card">
+        <label>Name one brand you used to like that you don't buy anymore — why not?</label>
+        <textarea id="wu2" placeholder="Type your answer..."></textarea>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="goto('briefing')">Reveal the Challenge →</button>
+  </section>
+
+  <!-- ===================== BRIEFING ===================== -->
+  <section class="screen" id="screen-briefing">
+    <div class="intro-grid">
+      <div>
+        <div class="eyebrow">Entry Event · Reclaiming the Teen Market</div>
+        <h1 class="intro-title">You're the <em>Marketing Manager</em> Now</h1>
+        <p class="driving-q">How do marketers develop a marketing plan to successfully create, promote, and deliver a product to the right customer?</p>
+        <p class="body-text">Your jeans and tops are still popular with 20-year-olds — but high school students aren't buying your brand like they used to, and this year's numbers don't look good.</p>
+        <p class="body-text">The CEO wants to know what today's teenagers are buying instead, and needs a comprehensive plan to win them back. She's open to rebranding, redesigning the product, or launching a new campaign. You suspect social media trends — and one celebrity's "look" — are driving the shift, but intuition alone won't justify millions in spending. You need data.</p>
+        <div class="task-cards">
+          <div class="task-card"><div class="num">1</div><h4>Create a New Message</h4><p>What's the new vibe? Funny, edgy, modern, sophisticated?</p></div>
+          <div class="task-card"><div class="num">2</div><h4>Develop a Marketing Plan</h4><p>In what ways would you promote this product to teens?</p></div>
+          <div class="task-card"><div class="num">3</div><h4>Present Your Campaign</h4><p>Logo, slogan, offerings, pricing, or distribution ideas.</p></div>
+        </div>
+        <button class="btn-primary" onclick="goto('trend')">Enter the War Room →</button>
+      </div>
+
+      <div class="memo">
+        <div class="memo-head">Confidential Memo · Office of the CEO
+          <strong>RE: Teen Market Decline</strong>
+        </div>
+        <p>"Our jeans and tops are still popular with twenty-year-olds. But high schoolers? They've moved on, and I need to know why.</p>
+        <p>Find out what teenagers are actually buying today — and build me a plan to get our brand back on their radar. I'm open to almost anything: a new look, a new campaign, a new way of reaching them.</p>
+        <p>I just need one thing from you first: what do teenagers want <em>right now</em>?"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TREND RESEARCH ===================== -->
+  <section class="screen" id="screen-trend">
+    <div class="section-head">
+      <div>
+        <h2>Trend Research — Team Jigsaw</h2>
+        <div class="hint">Each teammate reads a different article on current teen trends (from your teacher's folder or Numerator / Retail Dive), then shares what they learned with the group.</div>
+      </div>
+    </div>
+
+    <div class="lane-picker">
+      <div class="lane-card"><div class="lname">Fashion Resale</div><p>Secondhand platforms let teens build unique looks without full retail price — and signal sustainability values to friends.</p></div>
+      <div class="lane-card"><div class="lname">Sneaker Culture</div><p>Limited drops and collab hype turn certain shoes into social currency — scarcity itself becomes the marketing.</p></div>
+      <div class="lane-card"><div class="lname">Social Commerce</div><p>Teens increasingly discover and buy products directly inside apps like TikTok or Instagram, skipping the store entirely.</p></div>
+      <div class="lane-card"><div class="lname">Influencer Marketing</div><p>One creator's outfit or "get ready with me" video can move more product than a traditional ad ever could.</p></div>
+    </div>
+
+    <div id="capture-trend">
+      <div id="memberRows"></div>
+      <button class="add-row-btn" onclick="addMemberRow()">+ Add Teammate</button>
+    </div>
+    <div class="action-row">
+      <button class="save-img-btn" id="saveTrendBtn" onclick="saveElementAsImage('capture-trend', buildFilename('Trend_Research'), this)">💾 Save My Notes</button>
+      <button class="btn-secondary" style="margin:0;" onclick="goto('campaign')">Next: Build Your Campaign →</button>
+    </div>
+  </section>
+
+  <!-- ===================== CAMPAIGN BUILDER ===================== -->
+  <section class="screen" id="screen-campaign">
+    <div class="section-head">
+      <div>
+        <h2>Campaign Builder</h2>
+        <div class="hint">Sketch your team's pitch. This is a fast, creative first draft — informed guesses are the point today, not finished answers.</div>
+      </div>
+    </div>
+
+    <div id="capture-campaign">
+      <div class="builder-block">
+        <h3>1. New Message / Vibe</h3>
+        <div class="bsub">What vibe do you want the brand to have for teens? Select any that fit, then describe it.</div>
+        <div class="tag-choices" id="vibeTags"></div>
+        <textarea id="vibeText" placeholder="Describe the new vibe in your own words..."></textarea>
+      </div>
+
+      <div class="builder-block">
+        <h3>2. Marketing Plan</h3>
+        <div class="bsub">In what ways would you promote this product to teens? Select channels, then explain your reasoning.</div>
+        <div class="tag-choices" id="promoTags"></div>
+        <textarea id="promoText" placeholder="Explain how and why you'd use these channels..."></textarea>
+      </div>
+
+      <div class="builder-block">
+        <h3>3. Present Your Campaign</h3>
+        <div class="bsub">Sketch specifics your team might pitch to the CEO.</div>
+        <div class="field-grid">
+          <div class="fg-item"><label>Revised logo / slogan idea</label><textarea id="logoIdea" placeholder="..."></textarea></div>
+          <div class="fg-item"><label>Product offering changes</label><textarea id="offeringIdea" placeholder="..."></textarea></div>
+          <div class="fg-item"><label>Pricing changes</label><textarea id="pricingIdea" placeholder="..."></textarea></div>
+          <div class="fg-item"><label>Distribution ideas</label><textarea id="distroIdea" placeholder="..."></textarea></div>
+        </div>
+      </div>
+
+      <div class="builder-block">
+        <h3>Mini-Pitch Format</h3>
+        <div class="bsub">How will your team deliver the 1–2 minute pitch?</div>
+        <div class="format-choices" id="formatChoices"></div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="save-img-btn" id="saveCampaignBtn" onclick="saveElementAsImage('capture-campaign', buildFilename('Campaign_Builder'), this)">💾 Save My Notes</button>
+      <button class="btn-secondary" style="margin:0;" onclick="goto('wrap')">Next: After the Pitches →</button>
+    </div>
+  </section>
+
+  <!-- ===================== WRAP-UP ===================== -->
+  <section class="screen" id="screen-wrap">
+    <div class="section-head">
+      <div>
+        <h2>After the Pitches</h2>
+        <div class="hint">You just did marketing before you had a word for it. Now let's name what you did.</div>
+      </div>
+    </div>
+
+    <div id="capture-wrap">
+      <div class="own-def-box">
+        <label>In your own words — right now, before checking the formal definitions below — what is "marketing"?</label>
+        <textarea id="ownDef" placeholder="Your working definition..."></textarea>
+      </div>
+
+      <div class="eyebrow" style="margin-bottom:10px;">Tap a card to reveal the formal definition</div>
+      <div class="flip-grid" id="flipGrid"></div>
+
+      <div class="eyebrow" style="margin-bottom:10px;">The Marketing Mix — A Preview</div>
+      <div class="quad-wrap">
+        <div class="quad">
+          <div class="quad-cell"><div class="qlabel">Product</div><div class="qhint">what you sell</div></div>
+          <div class="quad-cell"><div class="qlabel">Price</div><div class="qhint">what it costs</div></div>
+          <div class="quad-cell"><div class="qlabel">Place</div><div class="qhint">where it's sold</div></div>
+          <div class="quad-cell"><div class="qlabel">Promotion</div><div class="qhint">how they hear about it</div></div>
+        </div>
+      </div>
+      <p class="body-text" style="opacity:.7;font-size:12.5px;text-align:center;margin-top:-10px;margin-bottom:6px;">You'll fill this in with real content over the next several weeks of Project 2.</p>
+    </div>
+
+    <div class="exit-ticket">
+      <div class="lbl">Exit Ticket</div>
+      <p style="margin:0 0 4px;font-size:14px;">What is at least one thing you still need to know to complete a full marketing plan?</p>
+      <textarea id="exitTicket" placeholder="Your answer..."></textarea>
+    </div>
+
+    <div class="footer-actions">
+      <button class="btn-secondary" onclick="goto('campaign')">← Back to Campaign Builder</button>
+      <button class="btn-primary" style="margin:0;" id="saveWrapBtn" onclick="saveElementAsImage('capture-wrap', buildFilename('Wrap_Up'), this)">💾 Save My Notes</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- Parking Lot / Questions We're Answering drawer -->
+<button class="wall-btn" onclick="openDrawer()">📌 Questions We're Answering <span class="count" id="wallCount">0</span></button>
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  <h3>Questions We're Answering</h3>
+  <div class="drawer-sub">Post anything you're unsure about here. This list carries forward — check items off as Project 2 answers them.</div>
+  <div class="term-add">
+    <input type="text" id="wallInput" placeholder="e.g. How do you pick a target market?" onkeydown="if(event.key==='Enter')addWallItem()">
+    <button onclick="addWallItem()">Add</button>
+  </div>
+  <ul class="term-list" id="wallList"></ul>
+  <div class="term-empty" id="wallEmpty">Nothing posted yet.</div>
+</div>
+
+<div class="save-toast" id="saveToast">Saved ✓</div>
+
+<script>
+/* ============ DATA ============ */
+const VIBE_TAGS = ['Funny','Edgy','Modern','Sophisticated','Nostalgic','Minimalist','Bold','Playful'];
+const PROMO_TAGS = ['Social Media','Influencer Partnerships','Pop-Up Shop','In-Store Event','Email / SMS','Sponsorship','Livestream Shopping','User-Generated Content'];
+const PITCH_FORMATS = ['Spoken Pitch','One-Page Visual Ad Mockup','3-Bullet Slide'];
+
+const VOCAB = [
+  {key:'marketing', term:'Marketing', def:'The process businesses use to create, communicate, and deliver value to customers.'},
+  {key:'target', term:'Target Market / Target Customer', def:'The specific group of customers a business focuses its marketing efforts on reaching.'},
+  {key:'mix', term:'Marketing Mix (4 Ps)', def:'Product, Price, Place, and Promotion — the four levers a business adjusts to market a product.'},
+];
+
+/* ============ STATE ============ */
+const state = {
+  warmup:{},
+  trend:{ members: [] },
+  campaign:{ vibeTags:[], promoTags:[], format:null },
+  wrap:{ vocabRevealed:{} },
+  wall: [],
+};
+let memberIdCounter = 0;
+
+/* ============ NAV ============ */
+function goto(name){
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('visible'));
+  document.getElementById('screen-'+name).classList.add('visible');
+  document.querySelectorAll('.navbtn').forEach(b => b.classList.toggle('active', b.dataset.goto === name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.navbtn[data-goto]').forEach(b=>{
+  b.addEventListener('click', ()=>goto(b.dataset.goto));
+});
+
+/* ============ WARM-UP ============ */
+document.getElementById('wu1').addEventListener('input', e=>{ state.warmup.q1 = e.target.value; });
+document.getElementById('wu2').addEventListener('input', e=>{ state.warmup.q2 = e.target.value; });
+
+/* ============ TREND RESEARCH ============ */
+function addMemberRow(prefill){
+  const id = 'm' + (memberIdCounter++);
+  const data = prefill || {name:'', topic:'', q1:'', q2:''};
+  state.trend.members.push({id, ...data});
+  renderMemberRows();
+}
+function removeMemberRow(id){
+  state.trend.members = state.trend.members.filter(m => m.id !== id);
+  renderMemberRows();
+}
+function renderMemberRows(){
+  const wrap = document.getElementById('memberRows');
+  wrap.innerHTML = state.trend.members.map(m => `
+    <div class="member-row" data-id="${m.id}">
+      <div class="member-row-head">
+        <input type="text" class="name" placeholder="Teammate name" value="${escAttr(m.name)}" data-field="name">
+        <select data-field="topic">
+          <option value="">Choose a topic...</option>
+          ${['Fashion Resale','Sneaker Culture','Social Commerce','Influencer Marketing','Other'].map(t=>`<option value="${t}" ${m.topic===t?'selected':''}>${t}</option>`).join('')}
+        </select>
+        <button class="rm" title="Remove" onclick="removeMemberRow('${m.id}')">✕</button>
+      </div>
+      <label>What does your article tell you about the current generation of teenagers as consumers?</label>
+      <textarea data-field="q1" placeholder="Type your notes...">${m.q1||''}</textarea>
+      <label>What information in this article can help inform your marketing plan?</label>
+      <textarea data-field="q2" placeholder="Type your notes...">${m.q2||''}</textarea>
+    </div>
+  `).join('');
+
+  wrap.querySelectorAll('.member-row').forEach(row=>{
+    const id = row.dataset.id;
+    const member = state.trend.members.find(m=>m.id===id);
+    row.querySelectorAll('[data-field]').forEach(field=>{
+      const evt = field.tagName === 'SELECT' ? 'change' : 'input';
+      field.addEventListener(evt, e=>{ member[field.dataset.field] = e.target.value; });
+    });
+  });
+}
+
+/* ============ CAMPAIGN BUILDER ============ */
+function renderTagChoices(containerId, tags, stateArrKey){
+  const el = document.getElementById(containerId);
+  el.innerHTML = tags.map(t => `<div class="tag-choice" data-tag="${escAttr(t)}">${t}</div>`).join('');
+  el.querySelectorAll('.tag-choice').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      const tag = chip.dataset.tag;
+      const arr = state.campaign[stateArrKey];
+      const idx = arr.indexOf(tag);
+      if(idx === -1){ arr.push(tag); chip.classList.add('selected'); }
+      else { arr.splice(idx,1); chip.classList.remove('selected'); }
+    });
+  });
+}
+function renderFormatChoices(){
+  const el = document.getElementById('formatChoices');
+  el.innerHTML = PITCH_FORMATS.map(f => `<div class="format-choice" data-fmt="${escAttr(f)}">${f}</div>`).join('');
+  el.querySelectorAll('.format-choice').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      state.campaign.format = chip.dataset.fmt;
+      el.querySelectorAll('.format-choice').forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+    });
+  });
+}
+['vibeText','promoText','logoIdea','offeringIdea','pricingIdea','distroIdea'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', e=>{ state.campaign[id] = e.target.value; });
+});
+
+/* ============ WRAP-UP ============ */
+function renderFlipGrid(){
+  const el = document.getElementById('flipGrid');
+  el.innerHTML = VOCAB.map(v => `
+    <div class="flipcard" data-key="${v.key}">
+      <div class="term">${v.term}</div>
+      <div class="cue">Tap to reveal definition</div>
+      <div class="def">${v.def}</div>
+    </div>
+  `).join('');
+  el.querySelectorAll('.flipcard').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      card.classList.toggle('revealed');
+      state.wrap.vocabRevealed[card.dataset.key] = card.classList.contains('revealed');
+    });
+  });
+}
+document.getElementById('ownDef').addEventListener('input', e=>{ state.wrap.ownDef = e.target.value; });
+document.getElementById('exitTicket').addEventListener('input', e=>{ state.wrap.exitTicket = e.target.value; });
+
+/* ============ PARKING LOT DRAWER ============ */
+function openDrawer(){
+  document.getElementById('drawer').classList.add('visible');
+  document.getElementById('drawerBackdrop').classList.add('visible');
+  document.getElementById('wallInput').focus();
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('visible');
+  document.getElementById('drawerBackdrop').classList.remove('visible');
+}
+function addWallItem(){
+  const input = document.getElementById('wallInput');
+  const val = input.value.trim();
+  if(!val) return;
+  state.wall.push(val);
+  input.value = '';
+  renderWall();
+}
+function removeWallItem(i){
+  state.wall.splice(i,1);
+  renderWall();
+}
+function renderWall(){
+  const list = document.getElementById('wallList');
+  const empty = document.getElementById('wallEmpty');
+  document.getElementById('wallCount').textContent = state.wall.length;
+  if(state.wall.length === 0){ list.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  list.innerHTML = state.wall.map((term,i)=>`<li><span>${escHtml(term)}</span><button onclick="removeWallItem(${i})">✕</button></li>`).join('');
+}
+
+/* ============ SAVE AS IMAGE ============ */
+function buildFilename(label){
+  const clean = label.replace(/[^a-z0-9]+/gi, '_').replace(/^_+|_+$/g,'');
+  return `TeenMarket_${clean}.png`;
+}
+function showToast(msg){
+  const toast = document.getElementById('saveToast');
+  toast.textContent = msg;
+  toast.classList.add('visible');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=> toast.classList.remove('visible'), 2400);
+}
+function saveElementAsImage(elementId, filename, triggerBtn){
+  const el = document.getElementById(elementId);
+  if(!el || typeof html2canvas === 'undefined'){ showToast('Could not save image — try again'); return; }
+  const originalLabel = triggerBtn ? triggerBtn.innerHTML : null;
+  if(triggerBtn){ triggerBtn.disabled = true; triggerBtn.innerHTML = 'Saving…'; }
+  html2canvas(el, { backgroundColor:'#0D1E38', scale: Math.min(2, window.devicePixelRatio || 1.5), useCORS:true })
+    .then(canvas=>{
+      canvas.toBlob(blob=>{
+        if(!blob){ showToast('Could not save image — try again'); return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Saved ✓ — check your downloads');
+      }, 'image/png');
+    })
+    .catch(()=>{ showToast('Could not save image — try again'); })
+    .finally(()=>{ if(triggerBtn){ triggerBtn.disabled = false; triggerBtn.innerHTML = originalLabel; } });
+}
+
+/* ============ UTIL ============ */
+function escAttr(str){ return (str||'').toString().replace(/"/g,'&quot;'); }
+function escHtml(str){ return (str||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ============ INIT ============ */
+renderTagChoices('vibeTags', VIBE_TAGS, 'vibeTags');
+renderTagChoices('promoTags', PROMO_TAGS, 'promoTags');
+renderFormatChoices();
+renderFlipGrid();
+addMemberRow({name:'', topic:'', q1:'', q2:''});
+addMemberRow({name:'', topic:'', q1:'', q2:''});
+addMemberRow({name:'', topic:'', q1:'', q2:''});
+renderWall();
+goto('warmup');
+</script>
+</body>
+</html>
